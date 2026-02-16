@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="floater.css" />
+  </head>
+  <body>
+    <div class="holder">
+      <div class="add-section">
+        <div class="section">
+          <label for="todo-input">add new todo :</label>
+          <input type="text" placeholder="add new todo" id="todo-input" />
+        </div>
+        <div class="section">
+          <label for="date">due date :</label>
+          <input type="date" id="date" />
+        </div>
+        <button class="submit section">submit</button>
+      </div>
+    </div>
+    <div class="list">
+      <ul class="todos"></ul>
+    </div>
+
+    <div class="floater d-none">
+      
+      <div class="relbase">
+        <div class="editor">
+          <button class="close">X</button>
+          <p class="todo-info">todo title : <span  class="todo-info-span" id="todo-title"></span></p>
+          <p class="todo-info">todo date : <span class="todo-info-span" id="todo-date"></span></p>
+          <div class="add-section center">
+            <div class="section">
+              <label for="todo-input">add new todo :</label>
+              <input type="text" placeholder="add new todo" id="todo-input" />
+            </div>
+            <div class="section">
+              <label for="date">due date :</label>
+              <input type="date" id="date" />
+            </div>
+            <button class="submit section overlay-submit">submit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="main.js"></script>
+  </body>
+</html>
