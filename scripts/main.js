@@ -11,6 +11,34 @@ function setItemFromStorage(id, item){
     localStorage.setItem(id, JSON.stringify(item))
 }
 
+function validate(selector){
+    let errCount = 0;
+    const inputSection = document.querySelector(selector)
+    const inputs = inputSection.querySelectorAll('input')
+    inputs.forEach((input) => {
+        console.log(input.parentElement.querySelectorAll('.error'))
+        if(input.parentElement.querySelectorAll('.error').length > 0){
+            input.parentElement.querySelectorAll('.error').forEach((err) => {
+                err.remove()
+            })
+        }
+        if(input.value === ''){
+            const errorP = document.createElement('p')
+            errorP.textContent = 'input must not be empty'
+            errorP.classList.add('error')
+            errorP.style.color = 'red'
+            errorP.style.fontSize = '12px'
+
+            const inputParent = input.parentElement
+            inputParent.appendChild(errorP)
+            errCount = errCount + 1;
+            console.log(`count is ${errCount}`)
+        }
+    })
+
+    return errCount
+}
+
 document.querySelector('.submit').addEventListener('click', addTodo)
 function addTodo() {
     const textInput = document.querySelector('#todo-input')
@@ -23,15 +51,22 @@ function addTodo() {
         date: dateInput.value
     }
 
-    todoArrays.push(todoObject)
-    setItemFromStorage('todos', todoArrays)
- 
-    console.log(todoArrays)
-
-    renderTodo(randoId)
-
-    textInput.value = ''
-    dateInput.value = ''
+    const isValid = validate('.holder')
+    if(isValid === 0){
+        const errors = document.querySelectorAll('.error')
+        errors.forEach((error) => {
+            error.remove()
+        })
+        todoArrays.push(todoObject)
+        setItemFromStorage('todos', todoArrays)
+        
+        console.log(todoArrays)
+    
+        renderTodo(randoId)
+    
+        textInput.value = ''
+        dateInput.value = ''
+    }
 
 }
 
@@ -87,7 +122,7 @@ function removeOverLay(){
     const btn = document.querySelector('.close')
     btn.addEventListener('click', closeOverLay)
 }
-
+removeOverLay()
 function closeOverLay(){
     const overLay = document.querySelector('.floater')
     overLay.classList.toggle('d-none')
@@ -126,22 +161,26 @@ document.querySelector('.overlay-submit').addEventListener('click', () => {
     lis.forEach((li) => {
         const deleteBtn = li.querySelector('.delete')
         if(overLayDataset === deleteBtn.getAttribute('data-id')){
-            li.querySelector('.title').innerText = inputText.value
-            li.querySelector('.todo-date').innerText = inputDate.value
 
-            todoArrays.forEach((todo) => {
-                if(todo.id === overLayDataset) {
-                    todo.text = inputText.value
-                    todo.date = inputDate.value
-                }
-            })
-
-            setItemFromStorage('todos', todoArrays)
-
-            inputText.value = ''
-            inputDate.value = ''
-
-            closeOverLay()
+            const isValid = validate('.editor')
+            if(isValid === 0){
+                li.querySelector('.title').innerText = inputText.value
+                li.querySelector('.todo-date').innerText = inputDate.value
+    
+                todoArrays.forEach((todo) => {
+                    if(todo.id === overLayDataset) {
+                        todo.text = inputText.value
+                        todo.date = inputDate.value
+                    }
+                })
+    
+                setItemFromStorage('todos', todoArrays)
+    
+                inputText.value = ''
+                inputDate.value = ''
+    
+                closeOverLay()
+            }
         }
     })
 
@@ -182,3 +221,5 @@ window.onload = () => {
         document.querySelector('.todos').appendChild(li)
     })
 }
+
+// console.log(document.querySelectorAll("input"))
